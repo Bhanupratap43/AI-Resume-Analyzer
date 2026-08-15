@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer • Multimodal Gemini 3.7 ATS Benchmark</title>
+  <meta name="description" content="AI-powered Resume Analyzer evaluating PDF resumes against job descriptions with Google Gemini 3.7 multimodal intelligence, match scoring, and ATS gap feedback." />
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon-box">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="m9 15 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">AI Resume Analyzer</div>
+          <div class="brand-subtitle">Gemini 3.7 Multimodal Engine</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="btn-open-docs" class="btn btn-ghost btn-sm">
+          <svg class="icon-xs text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+            <path d="M6 6h10M6 10h10"></path>
+          </svg>
+          <span>Architecture & Docs</span>
+        </button>
+
+        <button type="button" id="btn-nav-reset" class="btn btn-secondary btn-sm">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+            <path d="M8 16H3v5"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workstation -->
+  <main class="container" style="flex: 1; padding-top: 1.5rem; padding-bottom: 3rem;">
+    
+    <!-- Hero Header -->
+    <section class="hero-section">
+      <div class="badge-tag">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Google Gemini 3.7 Multimodal Resume Match Engine</span>
+      </div>
+
+      <h1 class="hero-title">
+        AI-Powered <span class="text-gradient">Resume & ATS Analyzer</span>
+      </h1>
+
+      <p class="hero-desc">
+        Benchmark your PDF resume against real-world job postings. Extract verified technical skills, calculate nuanced match scores, discover missing requirements, and receive bullet enhancements.
+      </p>
+    </section>
+
+    <!-- 2-Step Workstation Grid -->
+    <section class="workstation-grid">
+      
+      <!-- Step 1: Resume Upload / Input -->
+      <div class="input-card">
+        <div class="card-header-flex">
+          <div class="step-badge">
+            <div class="step-num">1</div>
+            <span class="step-label">Provide Candidate Resume</span>
+          </div>
+
+          <div class="tab-pill-group">
+            <button type="button" id="tab-pdf" class="tab-btn active">PDF Upload</button>
+            <button type="button" id="tab-text" class="tab-btn">Text Editor</button>
+          </div>
+        </div>
+
+        <!-- PDF Mode Container -->
+        <div id="pdf-input-container">
+          <!-- Dropzone -->
+          <div id="resume-dropzone" class="dropzone">
+            <input type="file" id="resume-file-input" accept="application/pdf" style="display: none;" />
+            <div class="dropzone-icon-wrap">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div class="dropzone-title">Click or Drag & Drop PDF Resume</div>
+            <div class="dropzone-desc">Supports standard ATS & academic PDF resumes (Max 15MB)</div>
+          </div>
+
+          <!-- File Selected Info -->
+          <div id="file-selected-box" class="file-selected-box" style="display: none;">
+            <div class="file-info-group">
+              <svg class="icon-sm text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <div>
+                <div id="selected-file-name" class="file-name">resume.pdf</div>
+                <div id="selected-file-size" class="file-size">145 KB • PDF Document</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" id="btn-replace-pdf" class="btn btn-secondary btn-sm">Change</button>
+              <button type="button" id="btn-remove-pdf" class="btn btn-ghost btn-sm text-rose">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Mode Container -->
+        <div id="text-input-container" style="display: none;">
+          <textarea
+            id="resume-textarea"
+            class="custom-textarea"
+            placeholder="Paste raw resume text, education, projects, and work history here..."
+          ></textarea>
+          <div class="textarea-footer">
+            <span id="resume-char-count">0 chars</span>
+            <span>Markdown / Plain Text</span>
+          </div>
+        </div>
+
+        <!-- Sample Resume Shelf -->
+        <div class="sample-shelf">
+          <div class="sample-shelf-label">Or Test with Pre-filled CSE Fresher Profiles:</div>
+          <div id="resume-sample-list" class="sample-buttons-row">
+            <!-- Dynamic Sample Chips -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Job Description Input -->
+      <div class="input-card">
+        <div class="card-header-flex">
+          <div class="step-badge">
+            <div class="step-num">2</div>
+            <span class="step-label">Target Job Description</span>
+          </div>
+
+          <button type="button" id="btn-clear-jd" class="btn btn-ghost btn-sm text-muted">Clear</button>
+        </div>
+
+        <textarea
+          id="jd-textarea"
+          class="custom-textarea"
+          placeholder="Paste the target job description, responsibilities, and required qualifications here..."
+        ></textarea>
+        <div class="textarea-footer">
+          <span id="jd-char-count">0 chars</span>
+          <span>Target Job Role</span>
+        </div>
+
+        <!-- Preset Role Pills -->
+        <div class="sample-shelf">
+          <div class="sample-shelf-label">Quick Fill Job Postings:</div>
+          <div id="jd-preset-list" class="sample-buttons-row">
+            <!-- Dynamic Job Role Chips -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Action Section -->
+    <section class="action-box">
+      <!-- Error Message Banner -->
+      <div id="error-banner" class="error-banner" style="display: none;">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="error-message">Error message</span>
+      </div>
+
+      <button type="button" id="btn-analyze-resume" class="btn btn-primary btn-large-action">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Analyze Resume with Gemini</span>
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Multi-Stage Loading Screen -->
+    <div id="loading-container" class="loading-card" style="display: none;">
+      <div class="loading-spinner"></div>
+      <h3 id="loading-stage-title" style="font-size: 1.25rem; margin-bottom: 0.25rem;">Ingesting Resume...</h3>
+      <p id="loading-stage-desc" style="font-size: 0.8rem; color: var(--text-secondary);">Reading PDF structure and document tokens.</p>
+
+      <div class="stage-tracker">
+        <div id="stage-step-1" class="stage-step active">
+          <div class="stage-circle">1</div>
+          <span>Ingest PDF</span>
+        </div>
+        <div id="stage-step-2" class="stage-step">
+          <div class="stage-circle">2</div>
+          <span>Extract Skills</span>
+        </div>
+        <div id="stage-step-3" class="stage-step">
+          <div class="stage-circle">3</div>
+          <span>Benchmark JD</span>
+        </div>
+        <div id="stage-step-4" class="stage-step">
+          <div class="stage-circle">4</div>
+          <span>Generate Insights</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Dashboard Results Container -->
+    <div id="results-container" class="results-wrapper"></div>
+
+  </main>
+
+  <!-- Architecture & Portfolio Documentation Modal -->
+  <div id="docs-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="brand-icon-box" style="width: 2rem; height: 2rem;">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1.1rem;">AI Resume Analyzer • Architecture & Portfolio</h3>
+            <div style="font-size: 0.725rem; color: var(--text-secondary);">CSE Fresher Portfolio • Gemini 3.7 Multimodal API</div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-close-docs" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Problem & Solution -->
+        <div class="modal-section">
+          <h4>
+            <svg class="icon-xs text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            1. Problem Statement & Solution
+          </h4>
+          <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+            <strong>The Challenge:</strong> Computer Science & Engineering (CSE) students often struggle to understand why their resumes are screened out by Applicant Tracking Systems (ATS) or hiring managers. Standard tools offer superficial formatting tips without assessing technical stack compatibility or project depth.
+          </p>
+          <p style="color: var(--text-secondary);">
+            <strong>The Solution:</strong> This tool accepts real PDF resumes and compares them against target Job Descriptions using Google's <strong>Gemini 3.7 Flash</strong> multimodal engine. It produces grounded 0–100 match ratings, identifies missing technical requirements, rewrites passive bullet points into quantifiable engineering statements, and constructs a targeted learning roadmap.
+          </p>
+        </div>
+
+        <!-- 2. System Architecture -->
+        <div class="modal-section">
+          <h4>
+            <svg class="icon-xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            2. System Architecture & Multimodal Flow
+          </h4>
+          <div class="code-block">
+[Client: Vanilla HTML5 / CSS3 / JS]
+        │ POST /api/analyze (JSON + Base64 PDF)
+        ▼
+[Express Server: server.ts]
+        │ Server-side API key protection (process.env.GEMINI_API_KEY)
+        │ Multimodal payload creation (mimeType: 'application/pdf')
+        ▼
+[Google Gemini 3.7 Flash API]
+        │ Zero-hallucination grounding prompt
+        │ Strict responseSchema (Type.OBJECT)
+        ▼
+[Client: Modular UI Renderers (render.js)]
+          </div>
+        </div>
+
+        <!-- 3. What I Learned -->
+        <div class="modal-section">
+          <h4>
+            <svg class="icon-xs text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            3. "What I Learned" (Portfolio Highlights for CSE Freshers)
+          </h4>
+          <div class="grid-2-col" style="gap: 0.75rem; margin-top: 0.5rem;">
+            <div style="background-color: rgba(3, 7, 18, 0.6); padding: 0.75rem; border-radius: var(--radius-md);">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">🤖 Gemini Multimodal API</strong>
+              Mastered Google's latest `@google/genai` SDK and feeding raw PDF base64 streams directly into LLMs for document understanding.
+            </div>
+            <div style="background-color: rgba(3, 7, 18, 0.6); padding: 0.75rem; border-radius: var(--radius-md);">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">🎯 Zero-Hallucination Grounding</strong>
+              Engineered strict system prompts preventing fabrication of unstated candidate credentials or arbitrary metrics.
+            </div>
+            <div style="background-color: rgba(3, 7, 18, 0.6); padding: 0.75rem; border-radius: var(--radius-md);">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">📊 Structured Schema Enforcement</strong>
+              Utilized `responseSchema` and `Type` enums for deterministic, reliable JSON rendering without regex parsing errors.
+            </div>
+            <div style="background-color: rgba(3, 7, 18, 0.6); padding: 0.75rem; border-radius: var(--radius-md);">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">🛡️ Secure Full-Stack Pipeline</strong>
+              Safeguarded API secrets on the server and built responsive Vanilla JS modules with zero framework overhead.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-modal-footer-close" class="btn btn-primary btn-sm">Close Documentation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid var(--border-color); padding: 1.5rem 0; font-size: 0.775rem; color: var(--text-muted); text-align: center;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <div>
+        <strong style="color: var(--text-secondary);">AI Resume Analyzer</strong> • Pure HTML5, CSS3 & JavaScript with Gemini 3.7
+      </div>
+      <div>
+        <a href="#" id="footer-docs-link" style="color: var(--text-secondary); margin-right: 1rem;">Documentation & Architecture</a>
+        <span style="color: var(--accent-emerald);">● Server-Side Protected</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Entry Script -->
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>

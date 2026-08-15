@@ -1,0 +1,6 @@
+{
+  "name": "AI Resume Analyzer",
+  "description": "AI-powered Resume Analyzer evaluating PDF resumes against job descriptions with Gemini AI scoring, skill gap analysis, and ATS feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
